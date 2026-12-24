@@ -4,30 +4,38 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 // framer motion
 import { motion } from "framer-motion";
+
 const Links = [
-  { path: "/", name: "home" },
-  { path: "/projects", name: "my projects" },
-  { path: "/contact", name: "contact" },
+  { path: "/", name: "Home" },
+  { path: "/projects", name: "Work" },
+  { path: "/contact", name: "Contact" },
 ];
 
-const Nav = ({ containerStyles, linkStyles, underlineStyles }) => {
+const Nav = ({
+  containerStyles = "",
+  linkStyles = "",
+  underlineStyles = "",
+}) => {
   const path = usePathname();
+
   return (
-    <nav className={`${containerStyles}`}>
-      {Links.map((link, index) => {
+    <nav aria-label="Main navigation" className={containerStyles}>
+      {Links.map((link) => {
+        const isActive = link.path === path;
         return (
           <Link
-            className={`capitalize ${linkStyles}`}
+            className={`${linkStyles} ${isActive ? "text-foreground" : ""}`}
             href={link.path}
-            key={index}
+            key={link.path}
+            aria-current={isActive ? "page" : undefined}
           >
-            {link.path === path && (
+            {isActive && underlineStyles && (
               <motion.span
-                initial={{ y: "-100%" }}
-                animate={{ y: 0 }}
-                transition={{ type: "tween" }}
+                initial={{ scaleX: 0 }}
+                animate={{ scaleX: 1 }}
+                transition={{ type: "tween", duration: 0.2 }}
                 layoutId="underline"
-                className={`${underlineStyles}`}
+                className={underlineStyles}
               />
             )}
             {link.name}

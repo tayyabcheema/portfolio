@@ -1,43 +1,49 @@
-'use client'
+"use client";
 
-// Icons
-import {RiYoutubeFill, RiLinkedinFill, RiGithubFill, RiFacebookFill, RiInstagramFill} from "react-icons/ri"
-
-import Link from "next/link"
+import { RiLinkedinFill, RiGithubFill, RiMailFill } from "react-icons/ri";
+import Link from "next/link";
+import { profile } from "@/lib/data";
 
 const icons = [
-  // {
-  //   path: "/",
-  //   name: <RiYoutubeFill/>
-  // },
   {
-    path: "https://www.linkedin.com/in/tayyabcheema/",
-    name: <RiLinkedinFill/>
+    path: profile.linkedin,
+    label: "LinkedIn",
+    icon: <RiLinkedinFill />,
+    external: true,
   },
   {
-    path: "https://github.com/tayyabcheema/",
-    name: <RiGithubFill/>
+    path: profile.github,
+    label: "GitHub",
+    icon: <RiGithubFill />,
+    external: true,
   },
   {
-    path: "https://www.facebook.com/tayyab.cheema.58910",
-    name: <RiFacebookFill/>
+    path: `mailto:${profile.email}`,
+    label: "Email",
+    icon: <RiMailFill />,
+    external: false,
   },
-  {
-    path: "https://www.instagram.com/tayyab___cheema/",
-    name: <RiInstagramFill/>
-  },
-]
+];
 
-const Socials = ({containerStyles, iconsStyles}) => {
+const Socials = ({ containerStyles = "", iconsStyles = "" }) => {
   return (
-    <div className={`${containerStyles}`}>
-      {icons.map((icon, index)=>{
-        return <Link target="_blank" href={icon.path} key={index}>
-        <div className={`${iconsStyles} pt-0 pb-10`}  >{icon.name}</div>
-        </Link>
-      })}
-    </div>
-  )
-}
+    <ul className={containerStyles}>
+      {icons.map((item) => (
+        <li key={item.label}>
+          <Link
+            href={item.path}
+            aria-label={item.label}
+            {...(item.external
+              ? { target: "_blank", rel: "noopener noreferrer" }
+              : {})}
+            className={`inline-flex h-9 w-9 items-center justify-center rounded-full transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background ${iconsStyles}`}
+          >
+            <span aria-hidden="true">{item.icon}</span>
+          </Link>
+        </li>
+      ))}
+    </ul>
+  );
+};
 
-export default Socials
+export default Socials;

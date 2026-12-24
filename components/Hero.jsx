@@ -1,92 +1,142 @@
 import Link from "next/link";
 import { Button } from "./ui/button";
-import { Download, Send } from "lucide-react";
+import { Download, Send, MapPin } from "lucide-react";
 
 import {
   RiBriefcase4Fill,
-  RiTeamFill,
-  RiTodoFill,
-  RiArrowDownLine,
+  RiShieldCheckFill,
+  RiTerminalBoxFill,
 } from "react-icons/ri";
 
 // Components
 import DevImg from "./DevImg";
 import Badge from "./Badge";
 import Socials from "./Socials";
+import { hero, profile } from "@/lib/data";
+
+const statIcons = {
+  briefcase: <RiBriefcase4Fill />,
+  certificate: <RiShieldCheckFill />,
+  terminal: <RiTerminalBoxFill />,
+};
 
 const Hero = () => {
   return (
-    <section className="py-12 xl:py-24 sm:h-[84vh] xl:pt-20 bg-hero bg-no-repeat bg-bottom bg-cover dark:bg-none">
+    <section className="relative overflow-hidden bg-hero bg-cover bg-bottom bg-no-repeat pb-14 pt-10 dark:bg-none xl:pb-20 xl:pt-12">
       <div className="container mx-auto">
-        <div className="flex justify-between gap-x-8">
-          {/* text */}
-          <div className="flex max-w-[600px] flex-col justify-center mx-auto xl:mx-0 text-center xl:text-left">
-            <div className="text-sm uppercase font-semibold mb-4 text-primary tracking-[4px]">
-              Full-Stack Developer
-            </div>
-            <h1 className="sm:text-6xl text-4xl leading-[45px] font-bold sm:leading-[65px] sm:tracking-[-2px] mb-6">
-              Hello, My name is Tayyab Cheema
+        <div className="flex flex-col items-center gap-10 xl:flex-row xl:justify-between xl:gap-8">
+          {/* Text */}
+          <div className="order-2 flex max-w-[560px] flex-col text-center xl:order-1 xl:text-left">
+            <span className="mb-5 inline-flex w-max items-center gap-x-2 self-center rounded-full border border-primary/25 bg-primary/10 px-4 py-1.5 font-mono text-[10px] font-medium uppercase tracking-[0.16em] text-primary xl:self-start">
+              <span className="relative flex h-2 w-2" aria-hidden="true">
+                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-primary opacity-60 motion-reduce:animate-none" />
+                <span className="relative inline-flex h-2 w-2 rounded-full bg-primary" />
+              </span>
+              Open to IT support roles
+            </span>
+
+            <p className="eyebrow mb-3">{hero.eyebrow}</p>
+
+            <h1 className="mb-6 text-balance text-4xl font-bold leading-[1.08] tracking-tight sm:text-6xl sm:leading-[1.05]">
+              {hero.title}
             </h1>
-            <p className="subtitle max-w-[490px] mx-auto xl:mx-0">
-              Backend-focused full stack developer specializing in robust,
-              scalable applications with seamless performance.
+
+            <p className="subtitle mx-auto max-w-[540px] xl:mx-0">
+              {hero.summary}
             </p>
-            {/* buttons */}
-            <div className="flex flex-col gap-y-3 md:flex-row gap-x-3 mx-auto xl:mx-0 mb-12">
-              <Link href="/contact">
-                <Button className="gap-x-2">
-                  Contact me <Send size={18} />
-                </Button>
-              </Link>
-              <Link
-                href="https://drive.google.com/file/d/1wRF0YUGMZAe94o49N24ZZHzJomAwu4Bl/view?usp=drive_link"
-                target="_blank"
+
+            <div className="mx-auto mb-8 flex w-full flex-col gap-3 sm:w-auto sm:flex-row xl:mx-0">
+              <Button asChild className="gap-x-2">
+                <Link href="/contact">
+                  Contact me <Send size={18} aria-hidden="true" />
+                </Link>
+              </Button>
+              <Button
+                asChild
+                variant="outline"
+                className="gap-x-2 border-border bg-transparent hover:bg-accent hover:text-accent-foreground"
               >
-                <Button variant="secondary" className="gap-x-2">
-                  Download CV <Download size={18} />
-                </Button>
-              </Link>
+                <a
+                  href={profile.resumeUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Download CV <Download size={18} aria-hidden="true" />
+                </a>
+              </Button>
             </div>
-            {/* Socials */}
+
             <Socials
-              containerStyles="flex gap-x-6 mx-auto xl:mx-0"
-              iconsStyles="text-foreground text-[22px] hover:text-primary transition-all "
+              containerStyles="flex items-center justify-center gap-x-2 xl:justify-start"
+              iconsStyles="text-[20px] text-muted-foreground hover:text-primary"
             />
+
+            {/* Compact stats for smaller screens */}
+            <div className="mt-9 grid w-full max-w-sm grid-cols-3 gap-3 self-center xl:hidden">
+              {hero.stats.map((stat) => (
+                <div
+                  key={stat.label}
+                  className="rounded-2xl border border-border bg-card/70 p-3 text-center"
+                >
+                  <div className="text-2xl font-bold leading-none text-primary">
+                    {stat.end}
+                    {stat.suffix}
+                  </div>
+                  <div className="mt-1.5 font-mono text-[9px] uppercase leading-tight tracking-[0.12em] text-muted-foreground">
+                    {stat.label}
+                  </div>
+                </div>
+              ))}
+            </div>
           </div>
+
           {/* Image */}
-          <div className="hidden xl:flex relative ">
-            {/* Badge */}
-            <Badge
-              conatainerStyles="absolute top-[24%] -left-[5rem]"
-              icon={<RiBriefcase4Fill />}
-              endCountNum={3}
-              badgeText="Year Of Experience"
+          <div className="relative order-1 shrink-0 xl:order-2">
+            <div
+              className="absolute -right-2 -top-1 hidden h-[420px] w-[420px] bg-hero_shape2_light bg-no-repeat dark:bg-hero_shape2_dark xl:block"
+              aria-hidden="true"
             />
-            {/* Badge 2 */}
-            <Badge
-              conatainerStyles="absolute top-[80%] -left-[1rem]"
-              icon={<RiTodoFill />}
-              endCountNum={6}
-              badgeText="Finished Projects"
-            />
-            {/* Badge 3 */}
-            <Badge
-              conatainerStyles="absolute top-[55%] -right-8"
-              icon={<RiTeamFill />}
-              endCountNum={3}
-              badgeText="Happy Clients"
-            />
-            <div className="bg-hero_shape2_light dark:bg-hero_shape2_dark w-[500px] h-[500px] bg-no-repeat absolute -top-1 -right-2"></div>
-            <DevImg
-              containerStyles="bg-hero_shape w-[510px] h-[462px] bg-no-repeat relative bg-bottom"
-              imgSrc="/hero/dev-1.png"
-            />
+            <div className="relative">
+              <DevImg
+                containerStyles="relative h-[280px] w-[280px] bg-hero_shape bg-bottom bg-no-repeat bg-contain sm:h-[350px] sm:w-[350px] xl:h-[430px] xl:w-[450px]"
+                imgSrc="/hero/dev-1.png"
+                imgStyles="object-contain object-bottom"
+                alt="Portrait of Tayyab Cheema"
+              />
+
+              {/* Badges */}
+              <div className="absolute -left-16 top-[16%] hidden xl:block">
+                <Badge
+                  icon={statIcons[hero.stats[0].icon]}
+                  endCountNum={hero.stats[0].end}
+                  endCountText={hero.stats[0].suffix}
+                  badgeText={hero.stats[0].label}
+                />
+              </div>
+              <div className="absolute -left-6 bottom-[3%] hidden xl:block">
+                <Badge
+                  icon={statIcons[hero.stats[1].icon]}
+                  endCountNum={hero.stats[1].end}
+                  endCountText={hero.stats[1].suffix}
+                  badgeText={hero.stats[1].label}
+                />
+              </div>
+              <div className="absolute -right-6 top-[56%] hidden xl:block">
+                <Badge
+                  icon={statIcons[hero.stats[2].icon]}
+                  endCountNum={hero.stats[2].end}
+                  endCountText={hero.stats[2].suffix}
+                  badgeText={hero.stats[2].label}
+                />
+              </div>
+            </div>
           </div>
         </div>
-        {/* icon */}
-        <div className="hidden md:flex absolute left-2/4 bottom-44 xl:bottom-6 animate-bounce">
-          <RiArrowDownLine className="text-2xl text-primary" />
-        </div>
+
+        <p className="mt-10 hidden items-center justify-center gap-x-2 font-mono text-[11px] uppercase tracking-[0.18em] text-muted-foreground xl:flex">
+          <MapPin size={13} className="text-primary" aria-hidden="true" />
+          {profile.location} · Onsite &amp; remote support
+        </p>
       </div>
     </section>
   );

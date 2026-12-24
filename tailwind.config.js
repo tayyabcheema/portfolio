@@ -17,9 +17,13 @@ module.exports = {
       sm: "640px",
       md: "768px",
       lg: "1024px",
-      xl: "1400px"
+      xl: "1200px"
     },
     extend: {
+      fontFamily: {
+        sans: ["var(--font-outfit)", "ui-sans-serif", "system-ui", "sans-serif"],
+        mono: ["var(--font-plex-mono)", "ui-monospace", "SFMono-Regular", "monospace"],
+      },
       colors: {
         border: "hsl(var(--border))",
         input: "hsl(var(--input))",
@@ -77,7 +81,7 @@ module.exports = {
         "accordion-down": "accordion-down 0.2s ease-out",
         "accordion-up": "accordion-up 0.2s ease-out",
       },
-      backgroundImage:{
+      backgroundImage: {
         hero: 'url(/hero/hero-bg.png)',
         hero_shape: 'url(/hero/shape-1.svg)',
         hero_shape2_light: 'url(/hero/shape-2-light.svg)',

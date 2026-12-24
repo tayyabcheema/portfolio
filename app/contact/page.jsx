@@ -1,49 +1,94 @@
 import Form from "@/components/Form";
-import { MailIcon, HomeIcon, PhoneCall } from "lucide-react";
+import { MailIcon, MapPin, PhoneCall } from "lucide-react";
+import { profile } from "@/lib/data";
+
+const contactDetails = [
+  {
+    icon: MailIcon,
+    label: "Email",
+    value: profile.email,
+    href: `mailto:${profile.email}`,
+  },
+  {
+    icon: MapPin,
+    label: "Location",
+    value: profile.location,
+    href: null,
+  },
+  {
+    icon: PhoneCall,
+    label: "Phone",
+    value: profile.phone,
+    href: `tel:${profile.phoneHref}`,
+  },
+];
 
 const Contact = () => {
   return (
     <section>
       <div className="container mx-auto">
         {/* text and illustration */}
-        <div className="grid xl:grid-cols-2 pt-12 xl:h-[480px] mb-6 xl:mb-24">
+        <div className="mb-10 grid gap-10 pt-12 xl:mb-24 xl:grid-cols-2">
           {/* text */}
           <div className="flex flex-col justify-center">
-            <div className="flex items-center gap-x-4 text-primary text-lg mb-4">
-              <span className="sm:w-[30px] sm:h-[2px] w-[30%]  bg-primary"></span>
-              Say Hello!
+            <div className="mb-4 flex items-center justify-center gap-x-4 text-primary sm:justify-start">
+              <span className="h-[2px] w-[30px] bg-primary" aria-hidden="true" />
+              <span className="font-mono text-[11px] font-medium uppercase tracking-[0.2em]">
+                Open to opportunities
+              </span>
             </div>
-            <h1 className="text-4xl sm:text-8xl font-semibold tracking-[-2px] xl:leading-[90px] mb-8 text-center sm:text-left ">
-              Let's Work together.
+            <h1 className="mb-8 text-balance text-center text-4xl font-bold leading-[1.05] tracking-tight sm:text-left sm:text-6xl xl:text-7xl">
+              Let&apos;s work together.
             </h1>
-            <p className="subtitle max-w-[400px] text-center sm:text-left">
-              Feel free to reach out for collaborations, inquiries or just to
-              say hello! I'm always open to new opportunities and excited to
-              connect with you.
+            <p className="subtitle mx-auto max-w-[460px] text-center sm:mx-0 sm:text-left">
+              I&apos;m available for IT support roles, onsite freelance work,
+              deployments and mobile device testing. Tell me what you need and
+              I&apos;ll get back to you.
             </p>
           </div>
           {/* illustrations */}
-          <div className="hidden xl:flex w-full bg-contact_illustration_light dark:bg-contact_illustration_dark bg-contain bg-top bg-no-repeat"></div>
+          <div
+            className="hidden w-full rounded-[25px] bg-contact_illustration_light bg-contain bg-top bg-no-repeat dark:bg-contact_illustration_dark xl:flex xl:min-h-[420px]"
+            role="presentation"
+          />
         </div>
+
         {/* info text and form */}
-        <div className="grid xl:grid-cols-2 mb-24 xl:mb-32">
+        <div className="mb-24 grid gap-12 xl:mb-32 xl:grid-cols-2">
           {/* info text */}
-          <div className="flex flex-col gap-y-4 xl:gap-y-14 mb-12 xl:mb-24 text-base xl:text-lg">
-            {/* mail */}
-            <div className="flex items-center gap-x-8">
-              <MailIcon size={18} className="text-primary" />
-              <div>tayyabcheemadev@gmail.com</div>
-            </div>
-            {/* Address */}
-            <div className="flex items-center gap-x-8">
-              <HomeIcon size={18} className="text-primary" />
-              <div>Mandi-Baha-Uddin, Pakistan</div>
-            </div>
-            {/* Phone Number */}
-            <div className="flex items-center gap-x-8">
-              <PhoneCall size={18} className="text-primary" />
-              <div>+92 309 2867068</div>
-            </div>
+          <div className="flex flex-col gap-y-6 text-base xl:text-lg">
+            {contactDetails.map((detail) => {
+              const Icon = detail.icon;
+              return (
+                <div key={detail.label} className="flex items-start gap-x-4">
+                  <span
+                    className="mt-0.5 flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary"
+                    aria-hidden="true"
+                  >
+                    <Icon size={18} />
+                  </span>
+                  <div>
+                    <div className="font-mono text-[10px] uppercase tracking-[0.16em] text-muted-foreground">
+                      {detail.label}
+                    </div>
+                    {detail.href ? (
+                      <a
+                        href={detail.href}
+                        className="font-medium transition-colors hover:text-primary"
+                      >
+                        {detail.value}
+                      </a>
+                    ) : (
+                      <div className="font-medium">{detail.value}</div>
+                    )}
+                  </div>
+                </div>
+              );
+            })}
+            <p className="mt-2 max-w-sm text-base font-light leading-relaxed text-muted-foreground">
+              Based in Bucharest, Romania and available for onsite and remote
+              work across Europe. Usually replies within one working day.
+            </p>
           </div>
           <Form />
         </div>

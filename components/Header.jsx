@@ -1,46 +1,43 @@
 "use client";
-import React, { useState, useEffect } from "react";
+import { useState, useEffect } from "react";
 
 // Components
 import Logo from "./Logo";
 import ThemeToggler from "./ThemeToggler";
 import Nav from "./Nav";
 import MobileNav from "./MobileNav";
-import { usePathname } from "next/navigation";
 
 const Header = () => {
   const [header, setHeader] = useState(false);
-  const pathname = usePathname();
 
   useEffect(() => {
     const handleScroll = () => {
-      window.scrollY > 50 ? setHeader(true) : setHeader(false);
+      setHeader(window.scrollY > 24);
     };
 
-    window.addEventListener("scroll", handleScroll);
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    handleScroll();
 
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
   return (
     <header
-      className={`${
+      className={`sticky top-0 z-30 transition-all duration-300 ${
         header
-          ? "py-4 bg-white shadow-lg dark:bg-accent"
-          : "py-6 dark:bg-transparent"
-      }  sticky top-0 z-30 transition-all ${
-        pathname === "/" && "bg-[#fef9f5]"
+          ? "border-b border-border bg-background/85 py-3 backdrop-blur-md"
+          : "border-b border-transparent py-5"
       }`}
     >
       <div className="container mx-auto">
-        <div className="flex justify-between items-center">
+        <div className="flex items-center justify-between gap-6">
           <Logo />
-          <div className="flex gap-x-6">
+          <div className="flex items-center gap-x-3 sm:gap-x-5">
             {/* Nav */}
             <Nav
-              containerStyles="hidden xl:flex gap-x-9 items-center"
-              linkStyles="relative hover:text-primary transition-all"
-              underlineStyles="absolute left-0 top-full h-[2px] bg-primary w-full"
+              containerStyles="hidden items-center gap-x-8 xl:flex"
+              linkStyles="relative py-2 font-mono text-[11px] font-medium uppercase tracking-[0.16em] text-muted-foreground transition-colors hover:text-foreground"
+              underlineStyles="absolute bottom-0 left-0 h-[2px] w-full bg-primary"
             />
             <ThemeToggler />
             {/* Mobile Nav */}
