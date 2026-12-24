@@ -16,6 +16,7 @@ const Template = ({ children }) => {
   return (
     <>
       <motion.main
+        id="main"
         variants={variants}
         initial="hidden"
         animate="enter"

@@ -1,150 +1,93 @@
 "use client";
 
-import React, { useState } from "react";
-import { Tabs, TabsList, TabsContent, TabsTrigger } from "@/components/ui/tabs";
+import { useState } from "react";
+import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import ProjectCard from "@/components/ProjectCard";
-import { CardContent } from "@/components/ui/card";
+import WorkCard from "@/components/WorkCard";
+import { devProjects, fieldWork } from "@/lib/data";
 
-const ProjectData = [
-  
-  {
-    image: "/work/portfolio.png",
-    category: "next js",
-    name: "Portfolio",
-    description:
-      "Explore my portfolio website to see my work as a MERN stack developer, showcasing projects with technical expertise.",
-    link: "/",
-    github: "https://github.com/tayyabcheema/portfolio",
-  },
-  
-  {
-    image: "/work/lifeflow.png",
-    category: "full stack",
-    name: "Lifeflow",
-    description:
-      "Lifeflow is a blood management system for tracking stock, scheduling donations, and managing appointments efficiently.",
-    link: "/",
-    github: "https://github.com/tayyabcheema/Lifeflow-FYP",
-  },
-  {
-    image: "/work/booking.png",
-    category: "react js",
-    name: "Hotel Reservation",
-    description:
-      "Hotel reservation website for users to easily search, compare, and book rooms with real-time availability and secure payments.",
-    link: "/",
-    github: "https://github.com/tayyabcheema/Hotel-Reservation",
-  },
-  {
-    image: "/work/shopsy.png",
-    category: "react js",
-    name: "Shopsy",
-    description:
-      "Shopsy an online shopping website that allows users to browse, compare, and purchase products easily.",
-    link: "/",
-    github: "/",
-  },
-  {
-    image: "/work/real_estate.png",
-    category: "next js",
-    name: "Real Estate",
-    description:
-      "Real Estate website that enables users to search, compare, and inquire about properties, providing detailed options.",
-    link: "/",
-    github: "/",
-  },
-  {
-    image: "/work/tactics.png",
-    category: "full stack",
-    name: "Tactical Button",
-    description:
-      "Tactical Button is a football strategy tool with session recording, tactical drawings, team formations, and premium analysis features.",
-    link: "/",
-    github: "/",
-  },
-  {
-    image: "/work/zero-app.png",
-    category: "full stack",
-    name: "Zero App",
-    description:
-      "Zero App is a real estate analytics platform with real-time dashboards, AI-driven insights, and CRM integrations to automate workflows.",
-    link: "/",
-    github: "/",
-  },
-    {
-    image: "/work/aspiro.png",
-    category: "full stack",
-    name: "Aspiro",
-    description:
-      "Aspiro is a AI based career path platform which suggests users best courses analyzing their CV and questionner.",
-    link: "https://aspiro-frontend.vercel.app/",
-    github: "https://github.com/tayyabcheema/Aspiro-Frontend",
-  },
-      {
-    image: "/work/soarfare.png",
-    category: "next js",
-    name: "SoarFare",
-    description:
-      "Soarfare is a flight booking platform to book flights built in nextjs with shadcn, tailwindcss and framer motion.",
-    link: "https://soarfare-tayyabcheema.vercel.app/",
-    github: "https://github.com/tayyabcheema",
-  },
-  
-];
-
-// Filtered Projects
-
-// Remove categories duplicates
-
-const uniquecategories = [
+const categories = [
   "all projects",
-  ...new Set(ProjectData.map((item) => item.category)),
+  ...new Set(devProjects.map((project) => project.category)),
 ];
 
 const Projects = () => {
-  const [categories, setCategories] = useState(uniquecategories);
   const [category, setCategory] = useState("all projects");
 
-  const filteredProjects = ProjectData.filter((project) => {
-    // If category is all projects
-    return category === "all projects"
-      ? project
-      : project.category === category;
-  });
+  const filteredProjects =
+    category === "all projects"
+      ? devProjects
+      : devProjects.filter((project) => project.category === category);
 
   return (
-    <section className="min-h-screen pt-12">
+    <section className="pb-16 pt-12 xl:pb-24">
       <div className="container mx-auto">
-        <h2 className="section-title mb-8 xl:mb-16 text-center mx-auto">
-          My Projects
-        </h2>
-        {/* Tabs */}
-        <Tabs defaultValue={category} className="mb-24 xl:mb-48">
-          <TabsList className="w-full grid h-full md:grid-cols-4 lg:max-w-[640px] mb-12 mx-auto md:border dark:border-none">
-            {categories.map((category, index) => {
-              return (
-                <TabsTrigger
-                  onClick={() => setCategory(category)}
-                  className="capitalize w-[162px] md:w-auto"
-                  value={category}
-                  key={index}
-                >
-                  {category}
-                </TabsTrigger>
-              );
-            })}
-          </TabsList>
-          {/* Tabs content */}
-          <div className="text-lg xl:mt-8 grid grid-cols-1 lg:grid-cols-3 gap-4">
-            {filteredProjects.map((project, index) => {
-              return (
-                <TabsContent value={category} key={index}>
-                  <ProjectCard project={project} />
-                </TabsContent>
-              );
-            })}
+        <div className="mb-14 text-center">
+          <p className="eyebrow mb-3">Work log</p>
+          <h1 className="section-title mx-auto mb-5">Work &amp; projects</h1>
+          <p className="mx-auto max-w-2xl text-lg font-light leading-relaxed text-muted-foreground">
+            On-site IT deployments, mobile QA testing and the web applications
+            I&apos;ve built along the way.
+          </p>
+        </div>
+
+        {/* Field work */}
+        <div className="mb-20">
+          <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
+            <div>
+              <h2 className="h3 mb-2">On-site &amp; QA</h2>
+              <p className="max-w-xl text-base leading-relaxed text-muted-foreground">
+                Deployments, decommissions and device testing across Romania.
+              </p>
+            </div>
+            <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-muted-foreground">
+              {fieldWork.length} entries
+            </span>
           </div>
-        </Tabs>
+          <div className="grid gap-6 md:grid-cols-2">
+            {fieldWork.map((work, index) => (
+              <WorkCard
+                key={work.title}
+                work={work}
+                priority={index < 2}
+                sizes="(min-width: 768px) 50vw, 100vw"
+              />
+            ))}
+          </div>
+        </div>
+
+        {/* Development projects */}
+        <div>
+          <div className="mb-8 max-w-2xl">
+            <p className="eyebrow mb-3">Development</p>
+            <h2 className="h3 mb-3">Web development projects</h2>
+            <p className="text-base leading-relaxed text-muted-foreground sm:text-lg">
+              Over three years of building full-stack applications with React,
+              Next.js, Node.js and NestJS — a few of the projects I&apos;m
+              proud of.
+            </p>
+          </div>
+
+          <Tabs value={category} onValueChange={setCategory} className="mb-16">
+            <TabsList className="mb-10 grid h-auto w-full grid-cols-2 gap-1 p-1 sm:grid-cols-4 md:border dark:border-none lg:max-w-[640px]">
+              {categories.map((item) => (
+                <TabsTrigger
+                  key={item}
+                  value={item}
+                  className="w-full capitalize"
+                >
+                  {item}
+                </TabsTrigger>
+              ))}
+            </TabsList>
+          </Tabs>
+
+          <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+            {filteredProjects.map((project) => (
+              <ProjectCard key={project.name} project={project} />
+            ))}
+          </div>
+        </div>
       </div>
     </section>
   );

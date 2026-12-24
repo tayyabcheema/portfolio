@@ -12,14 +12,17 @@ import {
 } from "lucide-react";
 import emailjs from "@emailjs/browser";
 import { useEffect, useRef, useState } from "react";
+import { profile } from "@/lib/data";
 
 const Form = () => {
   const formref = useRef();
   const [status, setStatus] = useState("");
+  const [isSending, setIsSending] = useState(false);
 
   const handleSubmit = (e) => {
     e.preventDefault();
-    setStatus("Sending.......");
+    setStatus("Sending message...");
+    setIsSending(true);
 
     emailjs
       .sendForm(
@@ -30,88 +33,118 @@ const Form = () => {
       )
       .then(
         () => {
-          setStatus("Email Sent Successfully! ✅ ");
-          formref.current.reset(); // ✅ Clear form after success
+          setStatus("Message sent — thanks for reaching out. I'll reply soon.");
+          formref.current.reset();
         },
         (error) => {
-          console.log(error);
-          setStatus("Failed to Send Email! ❌");
+          console.error("Email send failed:", error);
+          setStatus("Message could not be sent. Please email me directly instead.");
         }
-      );
+      )
+      .finally(() => setIsSending(false));
   };
 
   useEffect(() => {
-    if (status) {
-      const timer = setTimeout(() => {
-        setStatus("");
-      }, 3000);
-      return () => clearTimeout(timer);
-    }
+    if (!status) return;
+    const timer = setTimeout(() => setStatus(""), 6000);
+    return () => clearTimeout(timer);
   }, [status]);
 
   return (
-    <form
-      ref={formref}
-      onSubmit={handleSubmit}
-      className="flex flex-col gap-y-4"
-    >
+    <form ref={formref} onSubmit={handleSubmit} className="flex flex-col gap-y-4">
       {/* Input Name */}
       <div className="relative flex items-center">
+        <label htmlFor="name" className="sr-only">
+          Name
+        </label>
         <Input
           type="text"
           name="user_name"
           id="name"
           placeholder="Name"
+          autoComplete="name"
           required
         />
-        <User className="absolute right-6" size={20} />
+        <User
+          className="pointer-events-none absolute right-6"
+          size={20}
+          aria-hidden="true"
+        />
       </div>
 
       {/* Input Email */}
       <div className="relative flex items-center">
+        <label htmlFor="email" className="sr-only">
+          Email
+        </label>
         <Input
           type="email"
           name="user_email"
           id="email"
           placeholder="Email"
+          autoComplete="email"
           required
         />
-        <MailIcon className="absolute right-6" size={20} />
+        <MailIcon
+          className="pointer-events-none absolute right-6"
+          size={20}
+          aria-hidden="true"
+        />
       </div>
 
       {/* Input Message */}
       <div className="relative flex items-center">
-        <Textarea name="message" placeholder="Message" required />
-        <MessageSquare className="absolute top-4 right-6" size={20} />
+        <label htmlFor="message" className="sr-only">
+          Message
+        </label>
+        <Textarea
+          id="message"
+          name="message"
+          placeholder="Message"
+          required
+        />
+        <MessageSquare
+          className="pointer-events-none absolute right-6 top-4"
+          size={20}
+          aria-hidden="true"
+        />
       </div>
 
       {/* Action Buttons */}
-      <div className="flex gap-x-2 sm:max-w-[340px]">
+      <div className="flex flex-col gap-2 sm:flex-row">
         {/* Submit Button */}
         <Button
           type="submit"
-          className="flex items-center gap-x-1 w-full sm:w-auto"
+          disabled={isSending}
+          className="flex w-full items-center gap-x-1 sm:w-auto"
         >
-          Let's talk <ArrowRightIcon size={20} />
+          {isSending ? "Sending..." : "Let's talk"}{" "}
+          <ArrowRightIcon size={20} aria-hidden="true" />
         </Button>
 
         {/* WhatsApp Button */}
-        <a
-          href="https://wa.me/923092867068?text=Hi%20I%20want%20to%20talk%20with%20you"
-          target="_blank"
-          rel="noopener noreferrer"
-          className="w-full sm:w-auto"
+        <Button
+          asChild
+          variant="outline"
+          className="w-full border-emerald-500/50 bg-emerald-500/10 text-emerald-800 hover:bg-emerald-500/20 hover:text-emerald-900 dark:text-emerald-300 dark:hover:text-emerald-200 sm:w-auto"
         >
-          <Button
-            type="button"
-            className="flex items-center gap-x-1 w-full sm:w-auto bg-green-500 hover:bg-green-600 text-white"
+          <a
+            href={`https://wa.me/${profile.whatsapp}?text=${encodeURIComponent(
+              "Hi Tayyab, I'd like to talk about an IT support role."
+            )}`}
+            target="_blank"
+            rel="noopener noreferrer"
           >
-            WhatsApp <Phone size={20} />
-          </Button>
-        </a>
+            WhatsApp <Phone size={20} aria-hidden="true" />
+          </a>
+        </Button>
       </div>
 
-      {status && <p className="text-sm text-gray-600">{status}</p>}
+      {status && (
+        <p role="status" aria-live="polite" className="text-sm text-muted-foreground">
+          {status}
+        </p>
+      )}
     </form>
   );
 };
